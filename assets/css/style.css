@@ -1,0 +1,813 @@
+/* The colours, the font and the slope of the diagonals all come from the LinkedIn banner. */
+
+@font-face {
+  font-family: Poppins;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../fonts/poppins-latin-400-normal.woff2) format("woff2");
+}
+@font-face {
+  font-family: Poppins;
+  font-weight: 500;
+  font-display: swap;
+  src: url(../fonts/poppins-latin-500-normal.woff2) format("woff2");
+}
+@font-face {
+  font-family: Poppins;
+  font-weight: 600;
+  font-display: swap;
+  src: url(../fonts/poppins-latin-600-normal.woff2) format("woff2");
+}
+
+:root {
+  --pitch: #0c0b0d;
+  --band: #161517;
+  --floor: #1a191b;
+  --slate: #232225;
+  --ridge: #333235;
+  --lit: #4a494c;
+
+  --paper: #f4f4f5;
+  --silver: #cfced2;
+  --ash: #b4b3b7;
+
+  --slope: .606; /* 240 across for every 396 down */
+  --cut: 121.2deg; /* the right-hand diagonals as a gradient angle */
+  --cut-left: 58.8deg; /* and the left-hand ones */
+
+  --gutter: clamp(1.5rem, 5vw, 4rem);
+  --page: 74rem;
+  --gap: clamp(5rem, 11vw, 9rem);
+
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--floor);
+  color: var(--silver);
+  font: 400 1.0625rem/1.65 Poppins, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+dl,
+dd,
+figure {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  color: var(--paper);
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: clamp(2.125rem, 4.6vw, 3.5rem);
+  line-height: 1.12;
+  letter-spacing: -.024em;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--paper);
+  text-decoration-thickness: 1px;
+  text-underline-offset: .25em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--paper);
+  outline-offset: 4px;
+}
+
+.wrap {
+  width: min(100% - 2 * var(--gutter), var(--page));
+  margin-inline: auto;
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip {
+  position: absolute;
+  z-index: 2;
+  top: 1rem;
+  left: 1rem;
+  padding: .5rem 1rem;
+  background: var(--paper);
+  color: var(--pitch);
+}
+
+.skip:not(:focus) {
+  translate: 0 -200%;
+}
+
+/* Buttons. The fill slides in along the diagonal. */
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+}
+
+.button {
+  --fill: var(--paper);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: .5rem 1.375rem;
+  border: 1px solid #77767b;
+  border-radius: 0;
+  background: linear-gradient(var(--cut), var(--fill) 50%, transparent 50.1%) 100% 0 / 260% 100% no-repeat;
+  color: var(--paper);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.3;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-position .35s cubic-bezier(.3, .7, .2, 1), color .2s;
+}
+
+.button.solid {
+  --fill: var(--silver);
+  border-color: var(--paper);
+  background-color: var(--paper);
+  color: var(--pitch);
+}
+
+.button:disabled {
+  border-color: var(--ridge);
+  background: var(--slate);
+  color: var(--ash);
+  cursor: default;
+}
+
+@media (hover: hover) {
+  .button:not(:disabled):hover {
+    background-position: 0 0;
+    color: var(--pitch);
+  }
+}
+
+/* The banner: same light, same diagonals. */
+
+.banner {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background: radial-gradient(ellipse 48% 78% at 50% 43%, var(--lit) 0%, #323134 45%, var(--floor) 100%);
+  text-align: center;
+  view-timeline: --banner block;
+}
+
+.facets,
+.side,
+.side i {
+  position: absolute;
+  inset: 0;
+}
+
+.facets {
+  z-index: -1;
+  container-type: size;
+}
+
+.side.right {
+  transform: scaleX(-1);
+}
+
+.side i {
+  --run: calc(var(--slope) * 100cqh);
+  clip-path: polygon(-100% 0, calc(var(--foot) - var(--run)) 0, var(--foot) 100%, -100% 100%);
+}
+
+.side i:nth-child(1) { --foot: 36.2cqw; --out: 20cqw; background: #161517; }
+.side i:nth-child(2) { --foot: 27.4cqw; --out: 15cqw; background: #0c0b0d; }
+.side i:nth-child(3) { --foot: 19.8cqw; --out: 9cqw; background: #232225; }
+.side i:nth-child(4) { --foot: 10.5cqw; --out: 4cqw; background: #333235; }
+
+@supports not (width: 1cqh) {
+  .facets {
+    display: none;
+  }
+}
+
+/* The banner opens as you scroll away from it, and closes around the contact details. */
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .side i {
+      animation: open linear both;
+      animation-timeline: --banner;
+      animation-range: exit 0% exit 100%;
+    }
+
+    .contact .side i {
+      animation-direction: reverse;
+      animation-range: entry 0% entry 100%;
+    }
+  }
+}
+
+@keyframes open {
+  to {
+    translate: calc(-1 * var(--out)) 0;
+  }
+}
+
+.hero {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-height: min(100svh, 60rem);
+  padding: 1.5rem var(--gutter) clamp(3rem, 9vh, 6rem);
+}
+
+.hero nav {
+  display: flex;
+  justify-content: center;
+  gap: clamp(1rem, 3vw, 2.25rem);
+}
+
+.hero nav a {
+  padding: .5rem 0;
+  color: var(--silver);
+  font-size: .9375rem;
+  text-decoration: none;
+}
+
+.hero nav a:hover {
+  color: var(--paper);
+  text-decoration: underline;
+}
+
+.hero-text {
+  align-self: center;
+}
+
+.hero h1 {
+  font-size: clamp(3.375rem, 8.4vw, 8rem);
+  line-height: 1.04;
+  letter-spacing: -.028em;
+}
+
+.hero .role {
+  margin-top: .75em;
+  color: #e6e5e8;
+  font-size: clamp(1.5rem, 3.2vw, 2.75rem);
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.stack {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .25em 1.25em;
+  max-width: 20em;
+  margin: 1.25em auto 0;
+  font-size: clamp(1.125rem, 1.9vw, 1.625rem);
+  line-height: 1.4;
+}
+
+.handle {
+  margin-top: .9em;
+  font-size: clamp(1.0625rem, 1.6vw, 1.375rem);
+}
+
+.handle a {
+  color: var(--ash);
+}
+
+.handle a:hover {
+  color: var(--paper);
+}
+
+.hero .actions {
+  justify-content: center;
+  margin-top: 2.5rem;
+}
+
+/* About. The portrait is cut along the same diagonal. */
+
+.about {
+  padding-bottom: var(--gap);
+}
+
+.portrait {
+  height: 112vw;
+  max-height: 40rem;
+  container-type: size;
+}
+
+.portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0;
+  clip-path: polygon(0 0, 100% 0, 100% 50cqh, calc(100% - var(--slope) * 50cqh) 100%, 0 100%);
+}
+
+.lead {
+  margin: 2.5rem var(--gutter) 0;
+  color: var(--paper);
+  font-size: clamp(1.5rem, 2.3vw, 2rem);
+  line-height: 1.45;
+  letter-spacing: -.012em;
+}
+
+#projects,
+#experience {
+  scroll-margin-top: clamp(2.5rem, 8vh, 5rem);
+}
+
+/* Projects */
+
+#projects > .wrap:first-child {
+  padding-bottom: clamp(2rem, 4vw, 3.5rem);
+}
+
+.feature {
+  padding-block: clamp(3.5rem, 8vw, 7rem);
+  background: var(--pitch);
+}
+
+.feature-grid {
+  display: grid;
+  gap: 3.5rem clamp(3rem, 6vw, 6rem);
+}
+
+.feature h3,
+.project h3 {
+  font-size: clamp(2rem, 4vw, 3.125rem);
+  line-height: 1.12;
+  letter-spacing: -.024em;
+}
+
+.what {
+  margin-top: .5rem;
+  color: #e6e5e8;
+  font-size: clamp(1.1875rem, 1.8vw, 1.4375rem);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.what + p {
+  margin-top: 1.5rem;
+}
+
+.what + p + p {
+  margin-top: 1rem;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: .375rem 1.5rem;
+  margin-top: 1.75rem;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.facts dt {
+  color: var(--ash);
+}
+
+.facts dd {
+  color: var(--paper);
+}
+
+.feature .actions {
+  margin-top: 2rem;
+}
+
+.project {
+  display: grid;
+  gap: 2rem clamp(3rem, 6vw, 6rem);
+  padding-bottom: var(--gap);
+}
+
+.project.flip {
+  padding-top: var(--gap);
+}
+
+.cover {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.report {
+  display: grid;
+  gap: 2rem clamp(3rem, 6vw, 6rem);
+  margin-top: clamp(3.5rem, 8vw, 7rem);
+}
+
+.report img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.report h4 {
+  font-size: clamp(1.375rem, 2.2vw, 1.75rem);
+  line-height: 1.3;
+  letter-spacing: -.016em;
+}
+
+.report p {
+  margin-top: 1rem;
+}
+
+/* The kill test */
+
+.run {
+  --label: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background: var(--floor);
+}
+
+.run-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 3rem;
+}
+
+.run-title {
+  color: var(--paper);
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+
+.run-head .button {
+  min-width: 11rem;
+}
+
+.run-chart {
+  position: relative;
+  margin-top: 1.5rem;
+}
+
+.run-lane,
+.run-step {
+  display: grid;
+  grid-template-columns: var(--label) 1fr;
+  align-items: center;
+}
+
+.run-lane {
+  height: 2rem;
+  margin-bottom: .5rem;
+}
+
+.run-step {
+  height: 1.875rem;
+}
+
+.run-step > span {
+  color: var(--ash);
+  font-size: .875rem;
+}
+
+.run-step.done > span {
+  color: var(--paper);
+}
+
+.run-track {
+  position: relative;
+  height: 100%;
+}
+
+.run-step .run-track::before {
+  content: "";
+  position: absolute;
+  inset: 50% 0 auto;
+  border-top: 1px solid var(--slate);
+}
+
+.run-bar,
+.run-worker,
+.run-ghost {
+  position: absolute;
+  overflow: hidden;
+}
+
+.run-bar,
+.run-ghost {
+  top: .375rem;
+  bottom: .375rem;
+}
+
+.run-ghost {
+  background: var(--ridge);
+}
+
+.run-bar {
+  background: var(--tone);
+}
+
+.run-bar.lost {
+  min-width: 5px;
+  background: repeating-linear-gradient(var(--cut), #8f8e93 0 2px, var(--floor) 2px 6px);
+}
+
+.run-worker {
+  top: 0;
+  bottom: 0;
+  background: var(--ridge);
+  container-type: inline-size;
+}
+
+.run-worker span {
+  display: none;
+  padding-left: .625rem;
+  color: var(--paper);
+  font-size: .8125rem;
+  font-weight: 500;
+  line-height: 2rem;
+  white-space: nowrap;
+}
+
+@container (min-width: 4.75rem) {
+  .run-worker span {
+    display: block;
+  }
+}
+
+.run-worker.lost {
+  clip-path: polygon(0 0, 100% 0, calc(100% - 1.2125rem) 100%, 0 100%);
+}
+
+.run-status {
+  min-height: 3.3em;
+  margin-top: 1.5rem;
+  color: var(--paper);
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+
+.run figcaption {
+  margin-top: 1rem;
+  color: var(--ash);
+  font-size: .9375rem;
+  line-height: 1.6;
+}
+
+/* Experience and education */
+
+.rows {
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+.row {
+  display: grid;
+  gap: .5rem 2rem;
+  padding-block: 1.75rem;
+  border-top: 1px solid var(--ridge);
+}
+
+.when {
+  color: var(--ash);
+}
+
+.row h3 {
+  font-size: clamp(1.25rem, 2.1vw, 1.625rem);
+  line-height: 1.3;
+  letter-spacing: -.012em;
+}
+
+.row h3 + p {
+  margin-top: .5rem;
+}
+
+/* Achievements */
+
+.achievements {
+  margin-top: var(--gap);
+  padding-block: var(--gap);
+  background: linear-gradient(var(--cut-left), var(--slate) 36%, #2a292c 36% 66%, var(--ridge) 66%);
+}
+
+.proofs {
+  display: grid;
+  gap: 3rem clamp(2rem, 4vw, 4rem);
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+.proofs h3 {
+  font-size: clamp(1.375rem, 2.2vw, 1.75rem);
+  line-height: 1.3;
+  letter-spacing: -.016em;
+}
+
+.proofs p {
+  margin-top: .875rem;
+}
+
+.proofs .certificate {
+  color: var(--paper);
+}
+
+.proofs p + p {
+  margin-top: .25rem;
+}
+
+.proofs a {
+  display: inline-block;
+  margin-top: .875rem;
+}
+
+/* Skills */
+
+#skills {
+  padding-block: var(--gap);
+}
+
+.skills {
+  display: grid;
+  gap: 0 clamp(2rem, 5vw, 4.5rem);
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+.skills > div {
+  padding-block: 1.5rem 1.75rem;
+  border-top: 1px solid var(--ridge);
+}
+
+.skills dt {
+  color: var(--ash);
+}
+
+.words {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .2em 1.25em;
+  margin-top: .375rem;
+  color: var(--paper);
+  font-size: clamp(1.1875rem, 1.8vw, 1.4375rem);
+  line-height: 1.45;
+}
+
+/* Contact */
+
+.contact {
+  padding: clamp(6rem, 14vw, 11rem) var(--gutter);
+}
+
+.contact p {
+  margin-top: 1rem;
+}
+
+.contact .address {
+  margin-top: 2.5rem;
+  font-size: clamp(1.375rem, 4.6vw, 3.5rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -.024em;
+}
+
+.contact .actions {
+  justify-content: center;
+  margin-top: 2.5rem;
+}
+
+/* Wider screens */
+
+@media (min-width: 48rem) {
+  .row {
+    grid-template-columns: minmax(12rem, 1fr) 2.6fr;
+  }
+
+  .proofs {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .skills {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .stack {
+    max-width: none;
+  }
+}
+
+@media (min-width: 56rem) {
+  .about {
+    display: grid;
+    grid-template-columns:
+      minmax(var(--gutter), 1fr) minmax(0, calc(var(--page) * .56))
+      minmax(0, calc(var(--page) * .44)) minmax(var(--gutter), 1fr);
+    align-items: center;
+  }
+
+  .portrait {
+    grid-column: 1 / 3;
+    height: clamp(32rem, 48vw, 44rem);
+    max-height: none;
+  }
+
+  .portrait img {
+    object-position: 50% 12%;
+    clip-path: polygon(0 0, 100% 0, calc(100% - var(--slope) * 100cqh) 100%, 0 100%);
+  }
+
+  .lead {
+    grid-column: 3;
+    margin: 0;
+  }
+}
+
+@media (min-width: 64rem) {
+  .feature-grid {
+    grid-template-columns: 5fr 6fr;
+    align-items: start;
+  }
+
+  .report,
+  .project {
+    grid-template-columns: 6fr 5fr;
+    align-items: center;
+  }
+
+  .project.flip {
+    grid-template-columns: 5fr 6fr;
+  }
+
+  .flip .cover {
+    order: 1;
+  }
+}
+
+/* Phones: the name takes two lines. */
+
+@media (max-width: 40rem) {
+  .banner {
+    background: radial-gradient(ellipse 85% 62% at 50% 42%, var(--lit) 0%, #323134 45%, var(--floor) 100%);
+  }
+
+  .hero h1 span {
+    display: block;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.5rem, 14.2vw, 5.25rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .button {
+    transition: none;
+  }
+}

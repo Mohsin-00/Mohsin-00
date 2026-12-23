@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Muhammad Mohsin, Full-Stack Developer</title>
+  <meta name="description" content="Final-year software engineering student in Lahore with .NET internship experience. I build full-stack web applications and AI agent systems.">
+  <link rel="canonical" href="https://mohsin-00.github.io/Mohsin-00/">
+  <meta name="theme-color" content="#1a191b">
+
+  <!-- What LinkedIn and other sites show when the link is shared -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mohsin-00.github.io/Mohsin-00/">
+  <meta property="og:title" content="Muhammad Mohsin, Full-Stack Developer">
+  <meta property="og:description" content="Final-year software engineering student in Lahore. See my projects: Nexora AI, Cadence and MeritGate.">
+  <meta property="og:image" content="https://mohsin-00.github.io/Mohsin-00/assets/img/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="627">
+  <meta property="og:image:alt" content="Muhammad Mohsin, Full-Stack Developer. C#, .NET, React.js, Python, FastAPI, LangChain.">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/icon-180.png">
+  <link rel="preload" href="assets/fonts/poppins-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/main.js" defer></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Muhammad Mohsin",
+    "jobTitle": "Full-Stack Developer",
+    "image": "https://mohsin-00.github.io/Mohsin-00/assets/img/muhammad-mohsin.webp",
+    "url": "https://mohsin-00.github.io/Mohsin-00/",
+    "address": { "@type": "PostalAddress", "addressLocality": "Lahore", "addressCountry": "PK" },
+    "affiliation": { "@type": "CollegeOrUniversity", "name": "The University of Lahore" },
+    "sameAs": ["https://github.com/Mohsin-00", "https://www.linkedin.com/in/muhammad-mohsin-se/"]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="banner hero">
+    <div class="facets" aria-hidden="true">
+      <div class="side"><i></i><i></i><i></i><i></i></div>
+      <div class="side right"><i></i><i></i><i></i><i></i></div>
+    </div>
+
+    <nav aria-label="Sections">
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="hero-text">
+      <h1>Muhammad <span>Mohsin</span></h1>
+      <p class="role">Full-Stack Developer</p>
+      <ul class="stack">
+        <li>C#</li>
+        <li>.NET</li>
+        <li>React.js</li>
+        <li>Python</li>
+        <li>FastAPI</li>
+        <li>LangChain</li>
+      </ul>
+      <p class="handle"><a href="https://github.com/Mohsin-00">github.com/Mohsin-00</a></p>
+      <p class="actions">
+        <a class="button solid" href="#projects">See my projects</a>
+        <a class="button" href="assets/Muhammad-Mohsin-CV.pdf" download>Download CV</a>
+      </p>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="about" aria-labelledby="about-title">
+      <div class="portrait">
+        <img src="assets/img/muhammad-mohsin.webp" width="1254" height="1254" alt="Portrait of Muhammad Mohsin">
+      </div>
+      <h2 id="about-title" class="hidden">About me</h2>
+      <p class="lead">I'm a final-year software engineering student in Lahore, with a .NET internship behind me. I build web applications end to end: .NET, Flask or FastAPI on the server, React in the browser, and LangChain where a product needs AI agents.</p>
+    </section>
+
+    <section id="projects" aria-labelledby="projects-title">
+      <div class="wrap">
+        <h2 id="projects-title">Projects</h2>
+      </div>
+
+      <article class="wrap project">
+        <svg class="cover" viewBox="0 0 720 480" aria-hidden="true" focusable="false">
+          <use href="#cover-nexora"/>
+        </svg>
+        <div>
+          <h3>Nexora AI</h3>
+          <p class="what">A distributed intelligent agent platform</p>
+          <p>My final year project: a platform where several AI agents work together to solve local problems. I'm building it in a team of three.</p>
+          <p>I'm designing the layer that coordinates the agents, and testing whether fixed rules or natural language processing (NLP) is better at sending each request to the right one.</p>
+          <dl class="facts">
+            <dt>Built with</dt>
+            <dd>React.js, Flask, LangChain, MongoDB, Firebase</dd>
+            <dt>Status</dt>
+            <dd>Final year project, in progress</dd>
+          </dl>
+        </div>
+      </article>
+
+      <article class="feature">
+        <div class="wrap feature-grid">
+          <div class="feature-text">
+            <h3>Cadence</h3>
+            <p class="what">A durable execution engine for AI agent pipelines</p>
+            <p>An AI agent works through a chain of slow, paid model calls, with real actions in between. If an ordinary script dies at step nine, it starts again from step one, pays for everything twice, and may refund the same customer twice.</p>
+            <p>Cadence writes every step to a log in Postgres, so another worker carries on where the last one stopped. Failed steps are retried, a run can wait days for a person's approval, and if a run fails for good, what it did is undone.</p>
+            <dl class="facts">
+              <dt>Built with</dt>
+              <dd>Python, FastAPI, PostgreSQL, Redis, LangChain, React, TypeScript, Docker</dd>
+            </dl>
+            <p class="actions">
+              <a class="button solid" href="https://github.com/Mohsin-00/Cadence">Cadence on GitHub</a>
+              <a class="button" href="https://github.com/Mohsin-00/Cadence/blob/main/docs/design.md">Design notes</a>
+            </p>
+          </div>
+
+          <figure class="run" data-run>
+            <div class="run-head">
+              <p class="run-title">One run, ten steps</p>
+              <button class="button solid" type="button" data-run-button hidden>Start the run</button>
+            </div>
+            <div class="run-chart" data-run-chart aria-hidden="true"></div>
+            <p class="run-status" data-run-status>Kill the worker during step 4, and the next one continues at step 4. Steps 1 to 3 are not repeated.</p>
+            <p class="hidden" role="status" data-run-live></p>
+            <figcaption>A sped-up simulation of <a href="https://github.com/Mohsin-00/Cadence/blob/main/tests/test_kill.py">the kill test</a> in the repository. The real engine takes over in about 8.5 seconds, once the dead worker's lease has run out.</figcaption>
+          </figure>
+        </div>
+
+        <div class="wrap report">
+          <picture>
+            <source media="(max-width: 40rem)" srcset="assets/img/cadence-report-small.webp" width="736" height="698">
+            <img src="assets/img/cadence-report.webp" width="1420" height="1004" loading="lazy" alt="Cadence's report on nine recorded runs. Seven give the same result on version 2, and two are marked as a different outcome.">
+          </picture>
+          <div>
+            <h4>It shows what a new prompt would change</h4>
+            <p>Here, one number in one prompt was edited, and nine recorded runs were played back against it. Two come out differently, and the report points at the step that was edited. While runs are played back, no payment is made and no email is sent.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="wrap project flip">
+        <svg class="cover" viewBox="0 0 720 480" aria-hidden="true" focusable="false">
+          <use href="#cover-meritgate"/>
+        </svg>
+        <div>
+          <h3>MeritGate</h3>
+          <p class="what">A recruitment website with an ATS that checks CVs</p>
+          <p>Candidates apply online by uploading a CV, then follow the status of their application. Recruiters post and manage jobs, and see every candidate scored and ranked.</p>
+          <dl class="facts">
+            <dt>Built with</dt>
+            <dd>React.js, Python, HTML, CSS, JavaScript</dd>
+          </dl>
+        </div>
+      </article>
+    </section>
+
+    <section id="experience" class="wrap" aria-labelledby="experience-title">
+      <h2 id="experience-title">Experience and education</h2>
+      <div class="rows">
+        <article class="row">
+          <p class="when">July to September 2026</p>
+          <div>
+            <h3>.NET developer intern, Texense</h3>
+            <p>I implemented JWT-based authentication in C# and worked on multiple .NET projects as part of the development team.</p>
+          </div>
+        </article>
+        <article class="row">
+          <p class="when">2023 to 2027, expected</p>
+          <div>
+            <h3>BS Software Engineering, The University of Lahore</h3>
+            <p>I'm in my final year.</p>
+          </div>
+        </article>
+        <article class="row">
+          <p class="when">2021 to 2023</p>
+          <div>
+            <h3>Intermediate in Computer Science, KIPS College Lahore</h3>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="achievements" class="achievements" aria-labelledby="achievements-title">
+      <div class="wrap">
+        <h2 id="achievements-title">Achievements</h2>
+        <ul class="proofs">
+          <li>
+            <h3>Two certificates from Google</h3>
+            <p class="certificate">Google IT Automation with Python</p>
+            <p class="certificate">Google AI Essentials</p>
+          </li>
+          <li>
+            <h3>500 of 500 runs finished with a worker killed mid-test</h3>
+            <p>Cadence's load test starts 500 runs of ten steps at once on one laptop, then kills one of the four workers. No finished step ran twice.</p>
+            <a href="https://github.com/Mohsin-00/Cadence/blob/main/docs/load-test.md">Read the load test</a>
+          </li>
+          <li>
+            <h3>All 26 planted faults caught by the tests</h3>
+            <p>A script removes Cadence's guarantees one at a time and checks that the test suite notices. It noticed every one.</p>
+            <a href="https://github.com/Mohsin-00/Cadence/blob/main/scripts/mutants.py">See the script</a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="skills" class="wrap" aria-labelledby="skills-title">
+      <h2 id="skills-title">Skills</h2>
+      <dl class="skills">
+        <div>
+          <dt>Languages</dt>
+          <dd><ul class="words"><li>C#</li><li>Python</li><li>JavaScript</li><li>TypeScript</li><li>C++</li></ul></dd>
+        </div>
+        <div>
+          <dt>Backend</dt>
+          <dd><ul class="words"><li>.NET</li><li>ASP.NET Core</li><li>FastAPI</li><li>Flask</li><li>REST APIs</li><li>JWT authentication</li></ul></dd>
+        </div>
+        <div>
+          <dt>Frontend</dt>
+          <dd><ul class="words"><li>React.js</li><li>HTML</li><li>CSS</li></ul></dd>
+        </div>
+        <div>
+          <dt>AI</dt>
+          <dd><ul class="words"><li>LangChain</li><li>Multi-agent systems</li><li>Prompt engineering</li></ul></dd>
+        </div>
+        <div>
+          <dt>Databases</dt>
+          <dd><ul class="words"><li>MySQL</li><li>PostgreSQL</li><li>MongoDB</li><li>Firebase</li><li>Redis</li></ul></dd>
+        </div>
+        <div>
+          <dt>Testing and tools</dt>
+          <dd><ul class="words"><li>Pytest</li><li>Selenium</li><li>Docker</li><li>Git</li></ul></dd>
+        </div>
+        <div>
+          <dt>Fundamentals</dt>
+          <dd><ul class="words"><li>Object-oriented programming</li><li>Data structures and algorithms</li></ul></dd>
+        </div>
+        <div>
+          <dt>Spoken languages</dt>
+          <dd><ul class="words"><li>English</li><li>Urdu</li></ul></dd>
+        </div>
+      </dl>
+    </section>
+  </main>
+
+  <footer id="contact" class="banner contact">
+    <div class="facets" aria-hidden="true">
+      <div class="side"><i></i><i></i><i></i><i></i></div>
+      <div class="side right"><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="contact-text">
+      <h2>Contact</h2>
+      <p>I'm looking for a full-stack developer role. Write to me by email or on LinkedIn.</p>
+      <p class="address"><a href="mailto:mohsin777010@gmail.com">mohsin777010@gmail.com</a></p>
+      <p class="actions">
+        <button class="button solid" type="button" data-copy="mohsin777010@gmail.com" hidden>Copy email</button>
+        <a class="button" href="https://www.linkedin.com/in/muhammad-mohsin-se/">LinkedIn</a>
+        <a class="button" href="https://github.com/Mohsin-00">GitHub</a>
+        <a class="button" href="assets/Muhammad-Mohsin-CV.pdf" download>Download CV</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- Project covers, drawn with the diagonals of the banner -->
+  <svg width="0" height="0" class="hidden" aria-hidden="true" focusable="false">
+    <defs>
+      <radialGradient id="glow" cx="50%" cy="45%" r="75%">
+        <stop offset="0" stop-color="#4a494c"/>
+        <stop offset="1" stop-color="#29282b"/>
+      </radialGradient>
+      <linearGradient id="fold" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#8f8e93"/>
+        <stop offset="1" stop-color="#f4f4f5"/>
+      </linearGradient>
+      <symbol id="cover-nexora" viewBox="0 0 720 480">
+        <rect width="720" height="480" fill="url(#glow)"/>
+        <g fill="#161517">
+          <path d="M223 90h24v300h-24zM257 90h24v300h-24zM291 90h24v300h-24z"/>
+          <path d="M405 90h24v300h-24zM439 90h24v300h-24zM473 90h24v300h-24z"/>
+        </g>
+        <g fill="url(#fold)">
+          <path d="M223 90h24l182 300h-24z"/>
+          <path d="M257 90h24l182 300h-24z"/>
+          <path d="M291 90h24l182 300h-24z"/>
+        </g>
+      </symbol>
+      <clipPath id="beam">
+        <path d="M140 0h112l291 480H431z"/>
+      </clipPath>
+      <path id="cv-lines" d="M270 98h132v16h-132zM270 126h84v8h-84zM270 166h60v8h-60zM270 188h180v8h-180zM270 206h164v8h-164zM270 224h174v8h-174zM270 262h48v8h-48zM270 284h180v8h-180zM270 302h148v8h-148zM270 320h170v8h-170zM270 358h70v8h-70zM270 380h180v8h-180zM270 398h156v8h-156zM270 416h172v8h-172zM270 454h56v8h-56zM270 476h180v8h-180z"/>
+      <symbol id="cover-meritgate" viewBox="0 0 720 480">
+        <rect width="720" height="480" fill="url(#glow)"/>
+        <path fill="#161517" d="M240 64h240v416H240z"/>
+        <use href="#cv-lines" fill="#4a494c"/>
+        <g clip-path="url(#beam)">
+          <path fill="#f4f4f5" fill-opacity=".1" d="M0 0h720v480H0z"/>
+          <use href="#cv-lines" fill="#f4f4f5"/>
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+</body>
+</html>
