@@ -421,7 +421,8 @@ a:hover {
   color: var(--paper);
 }
 
-.feature .actions {
+.feature .actions,
+.project .actions {
   margin-top: 2rem;
 }
 
