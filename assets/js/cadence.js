@@ -1,5 +1,7 @@
 // The kill test: a small simulation of what Cadence does when a worker dies.
 
+import { calm, loop, stage, whenSeen } from "./shared.js";
+
 const STEPS = [0.9, 0.7, 1.0, 1.2, 0.7, 0.9, 1.2, 0.7, 0.9, 0.8]; // seconds per step
 const LEASE = 2.2; // seconds until a dead worker's lease runs out. Ten in the real engine.
 const TONES = ["#a3a2a7", "#f4f4f5"]; // odd workers, even workers
@@ -14,11 +16,13 @@ function element(parent, className, text = "") {
   return node;
 }
 
-function killTest(root) {
-  const chart = root.querySelector("[data-run-chart]");
-  const button = root.querySelector("[data-run-button]");
-  const status = root.querySelector("[data-run-status]");
-  const live = root.querySelector("[data-run-live]");
+export function cadence(root) {
+  const chart = root.querySelector("[data-chart]");
+  const { button, hold, say } = stage(root, () => {
+    if (state.phase === "running") kill();
+    else start();
+    wake();
+  });
 
   let state, lane, rows;
 
@@ -49,11 +53,6 @@ function killTest(root) {
 
   const worker = () => state.workers.at(-1);
   const attempt = () => state.attempts.at(-1);
-
-  function say(text, aloud = false) {
-    if (status.textContent !== text) status.textContent = text;
-    if (aloud) live.textContent = text;
-  }
 
   function hire() {
     const id = state.workers.length + 1;
@@ -125,7 +124,7 @@ function killTest(root) {
   }
 
   function label() {
-    button.disabled = state.phase === "lost";
+    hold(state.phase === "lost");
     button.textContent = {
       idle: "Start the run",
       running: `Kill worker ${state.workers.length}`,
@@ -190,68 +189,24 @@ function killTest(root) {
     }
   }
 
-  let last = 0;
-  let visible = true;
-  let frame = 0;
-
-  function tick(now) {
-    const elapsed = Math.min((now - last) / 1000, 0.05);
-    last = now;
-    if (state.phase === "running" || state.phase === "lost") advance(elapsed);
+  const moving = () => state.phase === "running" || state.phase === "lost";
+  const wake = loop(chart, (elapsed) => {
+    if (moving()) advance(elapsed);
     draw(elapsed);
-    const busy = state.phase === "running" || state.phase === "lost" || Math.abs(forecast().end - state.width) > 0.01;
-    frame = busy && visible ? requestAnimationFrame(tick) : 0;
-  }
-
-  function wake() {
-    if (frame) return;
-    last = performance.now();
-    frame = requestAnimationFrame(tick);
-  }
-
-  button.addEventListener("click", () => {
-    if (state.phase === "running") kill();
-    else start();
-    wake();
+    return moving() || Math.abs(forecast().end - state.width) > 0.01;
   });
-
-  // It starts by itself once it is in view, and waits while it is out of view.
-  let started = false;
-  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  new IntersectionObserver(
-    ([entry]) => {
-      visible = entry.isIntersecting;
-      if (visible && !started && !still) {
-        started = true;
-        start();
-      }
-      if (visible) wake();
-    },
-    { threshold: 0.6 },
-  ).observe(chart);
 
   reset();
   draw(1);
   label();
   say("Ten steps, one worker. Start the run, then kill the worker.");
-  button.hidden = false;
+
+  // It starts by itself once it is in view.
+  if (!calm()) {
+    whenSeen(chart, 0.6, () => {
+      if (state.phase !== "idle") return;
+      start();
+      wake();
+    });
+  }
 }
-
-document.querySelectorAll("[data-run]").forEach(killTest);
-
-// Copy email
-
-document.querySelectorAll("[data-copy]").forEach((button) => {
-  if (!navigator.clipboard) return;
-  const label = button.textContent;
-  button.hidden = false;
-  button.addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText(button.dataset.copy);
-      button.textContent = "Email copied";
-    } catch {
-      button.textContent = "Could not copy";
-    }
-    setTimeout(() => (button.textContent = label), 2400);
-  });
-});
