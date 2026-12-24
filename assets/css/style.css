@@ -436,7 +436,8 @@ a:hover {
   padding-top: var(--gap);
 }
 
-.cover {
+.cover,
+.cover img {
   display: block;
   width: 100%;
   height: auto;

@@ -12,7 +12,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://mohsin-00.github.io/Mohsin-00/">
   <meta property="og:title" content="Muhammad Mohsin, Full-Stack Developer">
-  <meta property="og:description" content="Final-year software engineering student in Lahore. See my projects: Nexora AI, Cadence and MeritGate.">
+  <meta property="og:description" content="Final-year software engineering student in Lahore. See my projects: Nexora AI, Cadence, CodeViva and MeritGate.">
   <meta property="og:image" content="https://mohsin-00.github.io/Mohsin-00/assets/img/preview.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="627">
@@ -148,6 +148,26 @@
       </article>
 
       <article class="wrap project flip">
+        <picture class="cover">
+          <source media="(max-width: 40rem)" srcset="assets/img/codeviva-small.webp" width="860" height="1200">
+          <img src="assets/img/codeviva.webp" width="1440" height="1020" loading="lazy" alt="CodeViva during a viva. The question is about line 10 of a student's PHP file, and that line is highlighted in the code below it.">
+        </picture>
+        <div>
+          <h3>CodeViva</h3>
+          <p class="what">Viva questions about a student's own code</p>
+          <p>Teachers paste the link to a student's GitHub repository, and CodeViva prepares a viva (an oral exam) about exactly that code: the questions, the lines they refer to, and what a good answer contains.</p>
+          <p>50 rule-based checks decide what is worth asking, across seven programming languages and Jupyter notebooks. A language model can phrase the questions, and every name and line number it writes is checked against the code.</p>
+          <dl class="facts">
+            <dt>Built with</dt>
+            <dd>Python, FastAPI, tree-sitter, LangChain, SQLite, React.js, Docker</dd>
+          </dl>
+          <p class="actions">
+            <a class="button solid" href="https://github.com/Mohsin-00/codeviva">CodeViva on GitHub</a>
+          </p>
+        </div>
+      </article>
+
+      <article class="wrap project">
         <svg class="cover" viewBox="0 0 720 480" aria-hidden="true" focusable="false">
           <use href="#cover-meritgate"/>
         </svg>
