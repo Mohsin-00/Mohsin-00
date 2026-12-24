@@ -436,9 +436,14 @@ code {
     animation: appear .7s backwards;
   }
 
-  /* It stays dark until panels.js turns on the lamp. If that takes too long, this is the light. */
+  /* It stays dark until panels.js turns on the lamp. Without a lamp, or if that takes too long,
+     this is the light. */
   .js .hero:not(.lamp) .facets {
-    animation: appear .8s 1.2s backwards;
+    animation: appear 1.2s 1.2s backwards;
+  }
+
+  .js .hero.lampless .facets {
+    animation-delay: 0s;
   }
 
   .hero .role { animation-delay: .65s; }
@@ -828,7 +833,7 @@ code {
 }
 
 .statement {
-  min-height: 3.2em;
+  min-height: 5.1em; /* room for the longer of the two */
   margin-top: 1.25rem;
   color: var(--ash);
   font-size: .875rem;
@@ -1599,7 +1604,6 @@ html:not(.js) canvas {
   }
 
   .statement {
-    min-height: 4.8em;
     font-size: .75rem;
   }
 

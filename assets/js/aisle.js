@@ -29,7 +29,7 @@ const WAYS = [
   {
     winners: 50,
     label: "Sold 50 times",
-    code: "SELECT status FROM seat WHERE id = 1\nUPDATE seat SET status = 'sold', buyer = $1 WHERE id = 1",
+    code: "SELECT status FROM seat WHERE id = 1\nUPDATE seat SET status = 'sold', buyer = $1\nWHERE id = 1",
     start: "The usual way: first look whether the seat is free, then buy it.",
     end: "50 people were told that the seat is theirs. They had all looked before the first of them had bought it.",
     next: "Now the way Aisle does it",

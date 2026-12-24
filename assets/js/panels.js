@@ -128,7 +128,10 @@ export function panels(section, { arrives = false, still = false, onLight = () =
     powerPreference: "low-power",
     failIfMajorPerformanceCaveat: true, // no graphics chip: the CSS version is the better one then
   });
-  if (!gl) return;
+  if (!gl) {
+    section.classList.add("lampless");
+    return;
+  }
 
   let uniforms;
   function prepare() {
@@ -149,6 +152,7 @@ export function panels(section, { arrives = false, still = false, onLight = () =
     prepare();
   } catch (error) {
     console.warn("The panels stay as they are in CSS:", error.message);
+    section.classList.add("lampless");
     return;
   }
 
