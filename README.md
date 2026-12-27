@@ -4,6 +4,8 @@
 
 Welcome to my GitHub profile!
 
+🌐 **Portfolio:** [mohsin-00.github.io/Mohsin-00](https://mohsin-00.github.io/Mohsin-00/)
+
 I'm a Software Engineering student currently in my 7th semester, passionate about software development, problem-solving, and learning new technologies. I enjoy exploring different areas of development and turning ideas into practical applications.
 
 I'm particularly interested in backend development, full-stack web development, and building applications using modern technologies.
@@ -26,6 +28,7 @@ I'm particularly interested in backend development, full-stack web development, 
 - C#
 - Python
 - JavaScript
+- TypeScript
 - HTML5
 - CSS3
 
@@ -33,12 +36,23 @@ I'm particularly interested in backend development, full-stack web development, 
 - ASP.NET Core
 - .NET
 - FastAPI
+- Flask
 - React
+- Node.js
+- LangChain
+
+### Databases
+- PostgreSQL
+- SQLite
+- MongoDB
+- Redis
+- Firebase
 
 ### Development Tools
 - Visual Studio Code
 - Git
 - GitHub
+- Docker
 - Selenium
 - Pytest
 
@@ -55,23 +69,36 @@ I'm particularly interested in backend development, full-stack web development, 
 
 I enjoy working on practical projects that help me understand real-world software development.
 
-Some of the projects I've worked on include:
+Here is what I've built and worked on. My [portfolio website](https://mohsin-00.github.io/Mohsin-00/) has a small demo of each project.
 
-**🎓 Student Management System**
-- Working with .NET and ASP.NET Core.
-- Developing REST APIs.
-- Implementing student management features.
-- Connecting frontend applications with backend APIs.
+**🤖 Nexora AI** (final year project, in progress)
+- A platform where several AI agents work together to solve local problems. We are building it in a team of three.
+- I'm designing the layer that coordinates the agents, and testing fixed rules against NLP for sending each request to the right one.
+- React.js, Flask, LangChain, MongoDB, Firebase
 
-**🤖 Nexora AI**
-- Final Year Project focused on AI-based functionality.
-- Working on software requirements and system design.
-- Exploring AI-powered application development.
+**⚙️ [Cadence](https://github.com/Mohsin-00/Cadence)**
+- A durable execution engine for AI agent pipelines. If a worker crashes, another one continues at the same step.
+- In the load test, all 500 runs finished after one of four workers was killed, and no finished step ran twice.
+- Python, FastAPI, PostgreSQL, Redis, LangChain, React, TypeScript, Docker
 
-**🧪 Selenium Automation Testing**
-- Automated testing of a GitHub application.
-- Creating and executing test cases using Selenium and Python.
-- Exploring software quality assurance and test automation.
+**🎟️ [Aisle](https://github.com/Mohsin-00/aisle-ticketing)**
+- Event ticketing with a live seat map, timed holds and signed QR tickets that are scanned at the door.
+- No seat is sold twice, however many people press it at once.
+- React.js, TypeScript, Node.js, Fastify, PostgreSQL
+
+**🎓 [CodeViva](https://github.com/Mohsin-00/codeviva)**
+- Reads a student's GitHub repository and prepares viva (oral exam) questions about exactly that code.
+- Covers seven programming languages and Jupyter notebooks.
+- Python, FastAPI, tree-sitter, LangChain, SQLite, React.js, Docker
+
+**📄 [MeritGate](https://github.com/Mohsin-00/meritgate-ats)**
+- A recruitment website with an applicant tracking system that scores and ranks CVs.
+- Candidates stay anonymous until the interview panel has given its scores.
+- React.js, TypeScript, Node.js, Express, SQLite, Tailwind CSS
+
+**💼 .NET Developer Intern, Texense** (July to September 2026)
+- Implemented JWT-based authentication in C#.
+- Worked on multiple .NET projects as part of the development team.
 
 ---
 
@@ -107,9 +134,10 @@ Feel free to explore my repositories and follow along as I continue learning and
 
 I'm always interested in connecting with fellow developers, learning from others, and exploring new opportunities.
 
-- GitHub:https://github.com/Mohsin-00
-- LinkedIn:https://www.linkedin.com/in/muhammad-mohsin-se/
-- Email:mohsin777010@gmail.com
+- Portfolio: https://mohsin-00.github.io/Mohsin-00/
+- GitHub: https://github.com/Mohsin-00
+- LinkedIn: https://www.linkedin.com/in/muhammad-mohsin-se/
+- Email: mohsin777010@gmail.com
 
 ---
 ### 💡 "Great things are built one line of code at a time."
