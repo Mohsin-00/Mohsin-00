@@ -1195,6 +1195,95 @@ code {
   margin-top: 1rem;
 }
 
+/* Side projects: smaller than the others, two next to each other */
+
+.extras {
+  display: grid;
+  gap: 4rem clamp(2.5rem, 5vw, 5rem);
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+.extras > article {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.extra-picture {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1.75rem;
+  padding: clamp(1.125rem, 2.4vw, 1.75rem);
+  background: radial-gradient(ellipse 80% 62% at 50% 34%, #2b2a2d, #1f1e21 55%, var(--floor)) var(--floor);
+}
+
+.extra-picture svg,
+.extra-picture table {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.extra-picture table {
+  display: table;
+  flex: 1;
+  border-collapse: separate;
+  border-spacing: .375rem;
+  color: var(--ash);
+  font-size: .9375rem;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.extra-picture th {
+  font-weight: 400;
+}
+
+.extra-picture td,
+.extra-picture tbody th {
+  font-family: var(--code);
+}
+
+.extra-picture tbody th {
+  padding-right: .5rem;
+  color: var(--silver);
+  text-align: left;
+}
+
+.extra-picture thead th + th {
+  width: 17%;
+}
+
+.extra-picture td {
+  padding: .5rem 0;
+}
+
+.extra-picture .opened {
+  background: var(--paper);
+  color: var(--pitch);
+}
+
+.extra-picture figcaption {
+  margin-top: 1.25rem;
+  color: var(--ash);
+  font-size: .9375rem;
+  line-height: 1.6;
+}
+
+.extras h4 {
+  font-size: clamp(1.75rem, 3vw, 2.375rem);
+  line-height: 1.2;
+  letter-spacing: -.022em;
+}
+
+.extras .what {
+  margin-top: .25rem;
+}
+
+.extras .what + p {
+  margin-top: 1rem;
+}
+
 /* Experience and education */
 
 #experience,
@@ -1523,6 +1612,27 @@ html:not(.js) canvas {
     order: -1;
   }
 
+  .extras {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 0;
+  }
+
+  /* The pictures, the names and the buttons of the two line up. */
+  .extras > article {
+    display: grid;
+    grid-row: span 7;
+    grid-template-rows: subgrid;
+    justify-items: start;
+  }
+
+  .extra-picture {
+    justify-self: stretch;
+  }
+
+  .extra-picture table {
+    font-size: clamp(.75rem, 1.15vw, .9375rem);
+  }
+
   .scene-text {
     position: sticky;
     top: calc(var(--bar) + 2.5rem);
@@ -1623,6 +1733,16 @@ html:not(.js) canvas {
 
   .proofs {
     gap: 2.75rem;
+  }
+
+  .extra-picture {
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+  }
+
+  .extra-picture table {
+    border-spacing: .1875rem;
+    font-size: .75rem;
   }
 
   .proof-picture {

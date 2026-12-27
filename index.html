@@ -102,13 +102,14 @@
     <section id="projects" aria-labelledby="projects-title">
       <div class="wrap projects-head">
         <h2 id="projects-title" class="sweep">Projects</h2>
-        <p>Every project has a small demo on this page. Press its button to run it.</p>
+        <p>The five main projects each have a small demo on this page. Press the button to run it.</p>
         <ul class="index">
           <li><a href="#nexora"><b>Nexora AI</b> <span>A distributed intelligent agent platform</span></a></li>
           <li><a href="#cadence"><b>Cadence</b> <span>A durable execution engine for AI agent pipelines</span></a></li>
           <li><a href="#aisle"><b>Aisle</b> <span>Event ticketing that never sells a seat twice</span></a></li>
           <li><a href="#codeviva"><b>CodeViva</b> <span>Viva questions about a student's own code</span></a></li>
           <li><a href="#meritgate"><b>MeritGate</b> <span>A recruitment website with an ATS that checks CVs</span></a></li>
+          <li><a href="#side-projects"><b>Side projects</b> <span>Baari, a committee manager, and Rolecall, an API permission checker</span></a></li>
         </ul>
       </div>
 
@@ -329,6 +330,65 @@ WHERE id = 1 <mark>AND status = 'free'</mark></code></pre>
           </div>
         </div>
       </article>
+
+      <div class="scene dark ground" id="side-projects">
+        <div class="wrap">
+          <h3 class="sweep">Side projects</h3>
+          <div class="extras">
+            <article aria-labelledby="baari-title">
+              <figure class="extra-picture">
+                <svg viewBox="0 0 592 302" aria-hidden="true" focusable="false">
+                <path fill="#77767b" d="M0 0h52v23h-52zM60 0h52v23h-52zM120 0h52v23h-52zM240 0h52v23h-52zM300 0h52v23h-52zM360 0h52v23h-52zM0 31h52v23h-52zM60 31h52v23h-52zM120 31h52v23h-52zM180 31h52v23h-52zM240 31h52v23h-52zM300 31h52v23h-52zM60 62h52v23h-52zM120 62h52v23h-52zM180 62h52v23h-52zM240 62h52v23h-52zM300 62h52v23h-52zM360 62h52v23h-52zM0 93h52v23h-52zM60 93h52v23h-52zM120 93h52v23h-52zM180 93h52v23h-52zM240 93h52v23h-52zM360 93h52v23h-52zM0 124h52v23h-52zM60 124h52v23h-52zM120 124h52v23h-52zM180 124h52v23h-52zM240 124h52v23h-52zM300 124h52v23h-52zM0 155h52v23h-52zM60 155h52v23h-52zM180 155h52v23h-52zM240 155h52v23h-52zM300 155h52v23h-52zM360 155h52v23h-52zM0 186h52v23h-52zM60 186h52v23h-52zM120 186h52v23h-52zM180 186h52v23h-52zM240 186h52v23h-52zM300 186h52v23h-52zM0 217h52v23h-52zM120 217h52v23h-52zM180 217h52v23h-52zM240 217h52v23h-52zM300 217h52v23h-52zM360 217h52v23h-52zM0 248h52v23h-52zM60 248h52v23h-52zM120 248h52v23h-52zM180 248h52v23h-52zM240 248h52v23h-52zM300 248h52v23h-52zM0 279h52v23h-52zM60 279h52v23h-52zM120 279h52v23h-52zM180 279h52v23h-52zM300 279h52v23h-52zM360 279h52v23h-52z"/>
+                <path fill="#333235" d="M420 0h52v23h-52zM480 0h52v23h-52zM540 0h52v23h-52zM360 31h52v23h-52zM480 31h52v23h-52zM540 31h52v23h-52zM420 62h52v23h-52zM480 62h52v23h-52zM540 62h52v23h-52zM420 93h52v23h-52zM480 93h52v23h-52zM540 93h52v23h-52zM360 124h52v23h-52zM420 124h52v23h-52zM480 124h52v23h-52zM420 155h52v23h-52zM480 155h52v23h-52zM540 155h52v23h-52zM420 186h52v23h-52zM480 186h52v23h-52zM540 186h52v23h-52zM420 217h52v23h-52zM480 217h52v23h-52zM540 217h52v23h-52zM360 248h52v23h-52zM420 248h52v23h-52zM540 248h52v23h-52zM420 279h52v23h-52zM480 279h52v23h-52zM540 279h52v23h-52z"/>
+                <path fill="#f4f4f5" d="M180 0h52v23h-52zM0 62h52v23h-52zM300 93h52v23h-52zM120 155h52v23h-52zM360 186h52v23h-52zM60 217h52v23h-52zM240 279h52v23h-52z"/>
+                <path fill="none" stroke="#f4f4f5" stroke-width="2" d="M421 32h50v21h-50zM541 125h50v21h-50zM481 249h50v21h-50z"/>
+              </svg>
+                <figcaption>A sketch: ten people, ten months. Grey is a payment. White is the month when that person takes the money, and an outline is a turn still to come.</figcaption>
+              </figure>
+              <h4 id="baari-title">Baari</h4>
+              <p class="what">A committee (BC) manager</p>
+              <p>In a committee, everyone pays in each month, and one member takes the whole amount. Baari shows the group who has paid, who is late and whose turn is next. It only keeps the record and never holds money.</p>
+              <p>The turns can be drawn live: everyone sees the names come out at the same moment, and every phone checks the result itself.</p>
+              <dl class="facts">
+                <dt>Built with</dt>
+                <dd>C#, ASP.NET Core, SignalR, PostgreSQL, React.js, TypeScript, Docker</dd>
+              </dl>
+              <p class="actions">
+                <a class="button" href="https://github.com/Mohsin-00/baari-committee-manager">Baari on GitHub</a>
+              </p>
+            </article>
+
+            <article aria-labelledby="rolecall-title">
+              <figure class="extra-picture">
+                <table>
+                  <thead>
+                  <tr><th scope="col"><span class="hidden">Endpoint</span></th><th scope="col">Admin</th><th scope="col">Staff</th><th scope="col">Customer</th><th scope="col">No login</th></tr>
+                  </thead>
+                  <tbody>
+                  <tr><th scope="row">/customers/{id}</th><td>200</td><td>200</td><td>403</td><td>401</td></tr>
+                  <tr><th scope="row">/invoices</th><td>200</td><td>200</td><td class="opened">200</td><td>401</td></tr>
+                  <tr><th scope="row">/reports/revenue</th><td>200</td><td>403</td><td>403</td><td>401</td></tr>
+                  <tr><th scope="row">/admin/audit-log</th><td>200</td><td class="opened">200</td><td>403</td><td>401</td></tr>
+                  <tr><th scope="row">/admin/export</th><td>200</td><td class="opened">200</td><td class="opened">200</td><td class="opened">200</td></tr>
+                  </tbody>
+                </table>
+                <figcaption>What each role gets from the API in Rolecall's demo. The white answers were still refused one release earlier.</figcaption>
+              </figure>
+              <h4 id="rolecall-title">Rolecall</h4>
+              <p class="what">An API permission checker</p>
+              <p>Give it an API's Swagger file, a test login for each role and the rules for who may use what. Rolecall calls the endpoints as every role and compares the answers with the rules.</p>
+              <p>It also shows what opened up since the last release, and tries expired and altered tokens, which the API has to refuse.</p>
+              <dl class="facts">
+                <dt>Built with</dt>
+                <dd>TypeScript, Node.js, Express, SQLite, React.js, Docker</dd>
+              </dl>
+              <p class="actions">
+                <a class="button" href="https://github.com/Mohsin-00/rolecall-api-checker">Rolecall on GitHub</a>
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section id="experience" class="wrap" aria-labelledby="experience-title">
@@ -397,6 +457,8 @@ WHERE id = 1 <mark>AND status = 'free'</mark></code></pre>
           <button type="button" aria-pressed="false" value="aisle">Aisle</button>
           <button type="button" aria-pressed="false" value="codeviva">CodeViva</button>
           <button type="button" aria-pressed="false" value="meritgate">MeritGate</button>
+          <button type="button" aria-pressed="false" value="baari">Baari</button>
+          <button type="button" aria-pressed="false" value="rolecall">Rolecall</button>
           <button type="button" aria-pressed="false" value="texense">My internship</button>
         </div>
         <p class="hidden" role="status" data-live></p>
@@ -405,31 +467,31 @@ WHERE id = 1 <mark>AND status = 'free'</mark></code></pre>
         <div>
           <dt>Languages</dt>
           <dd><ul class="words">
-            <li data-in="texense">C#</li>
+            <li data-in="texense baari">C#</li>
             <li data-in="nexora cadence codeviva">Python</li>
             <li data-in="codeviva">JavaScript</li>
-            <li data-in="cadence aisle meritgate">TypeScript</li>
+            <li data-in="cadence aisle meritgate baari rolecall">TypeScript</li>
             <li>C++</li>
           </ul></dd>
         </div>
         <div>
           <dt>Backend</dt>
           <dd><ul class="words">
-            <li data-in="texense">.NET</li>
-            <li>ASP.NET Core</li>
-            <li data-in="aisle meritgate">Node.js</li>
+            <li data-in="texense baari">.NET</li>
+            <li data-in="baari">ASP.NET Core</li>
+            <li data-in="aisle meritgate rolecall">Node.js</li>
             <li data-in="cadence codeviva">FastAPI</li>
             <li data-in="nexora">Flask</li>
-            <li data-in="cadence aisle codeviva meritgate">REST APIs</li>
-            <li data-in="texense">JWT authentication</li>
+            <li data-in="cadence aisle codeviva meritgate baari rolecall">REST APIs</li>
+            <li data-in="texense baari">JWT authentication</li>
           </ul></dd>
         </div>
         <div>
           <dt>Frontend</dt>
           <dd><ul class="words">
-            <li data-in="nexora cadence aisle codeviva meritgate">React.js</li>
-            <li data-in="cadence aisle codeviva meritgate">HTML</li>
-            <li data-in="cadence aisle codeviva meritgate">CSS</li>
+            <li data-in="nexora cadence aisle codeviva meritgate baari rolecall">React.js</li>
+            <li data-in="cadence aisle codeviva meritgate baari rolecall">HTML</li>
+            <li data-in="cadence aisle codeviva meritgate baari rolecall">CSS</li>
           </ul></dd>
         </div>
         <div>
@@ -444,11 +506,11 @@ WHERE id = 1 <mark>AND status = 'free'</mark></code></pre>
           <dt>Databases</dt>
           <dd><ul class="words">
             <li>MySQL</li>
-            <li data-in="cadence aisle">PostgreSQL</li>
+            <li data-in="cadence aisle baari">PostgreSQL</li>
             <li data-in="nexora">MongoDB</li>
             <li data-in="nexora">Firebase</li>
             <li data-in="cadence">Redis</li>
-            <li data-in="codeviva meritgate">SQLite</li>
+            <li data-in="codeviva meritgate rolecall">SQLite</li>
           </ul></dd>
         </div>
         <div>
@@ -456,8 +518,8 @@ WHERE id = 1 <mark>AND status = 'free'</mark></code></pre>
           <dd><ul class="words">
             <li data-in="cadence codeviva">Pytest</li>
             <li>Selenium</li>
-            <li data-in="cadence codeviva">Docker</li>
-            <li data-in="cadence aisle codeviva meritgate">Git</li>
+            <li data-in="cadence codeviva baari rolecall">Docker</li>
+            <li data-in="cadence aisle codeviva meritgate baari rolecall">Git</li>
           </ul></dd>
         </div>
         <div>
