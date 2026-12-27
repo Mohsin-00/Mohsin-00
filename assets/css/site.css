@@ -1310,7 +1310,8 @@ html:not(.js) canvas {
 }
 
 .proofs a {
-  display: inline-block;
+  display: block;
+  width: fit-content;
   margin-top: .875rem;
 }
 
